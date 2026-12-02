@@ -13,7 +13,7 @@
 - **RTD3 daily since 11-22** (`rtd3.sh keep`, after AGPM + CPUFriend hwp off): patched NVRM `986b14bc`,
   `SSDT-NXRTD3.aml`, `nvrtd3=1 nvrtd3res=\_SB.PC00`: RTX off after 60 s idle, on for ondemand apps. First keep boot
   not yet checked. Rollback `sudo HWP=off bash tools/cpu/cpufriend.sh keep`, then `rtd3.sh restore`.
-- RTX for apps: `sudo bash tools/hybrid/ondemand.sh add NAME` (then reopen the app). List: Roblox, Chrome (+ its
+- RTX for apps: `sudo bash tools/hybrid/ondemand.sh add NAME` (then reopen the app). List: Roblox, RobloxStudio, Chrome (+ its
   Aperitif helper), Horizon (Claude moved back to the Iris Xe, LAT-14). After any nullmoth install:
   `on` + `add` again (pitfall).
 - Wi-Fi: AirportMtkWlan `69536f72` (WIFI-12) + `nullmoth-wifi-band=5`: 81 down / 40 up (11-27).
