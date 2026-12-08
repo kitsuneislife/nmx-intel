@@ -23,6 +23,7 @@ summary block on top, linked to each other). The original Portuguese diary is pr
 | Moving to a new nullmoth release | [knowledge/nullmoth-upgrade.md](knowledge/nullmoth-upgrade.md) |
 | Wi-Fi (MT7921): build, install, knobs, undo | [knowledge/wifi.md](knowledge/wifi.md) |
 | Wi-Fi slow after line upgrade: 2.4 GHz legacy, DMA cache fix upstream | [research/wifi-study-2026-11-27.md](research/wifi-study-2026-11-27.md) |
+| Health 12-08: machine checks, memory pressure, Xe hang stalls; WXE 0.8.7, nullmoth 3.3 | [research/health-2026-12-08.md](research/health-2026-12-08.md) |
 | Hybrid route (Iris Xe composites, RTX renders chosen apps) | [knowledge/hybrid-route.md](knowledge/hybrid-route.md) |
 
 ## Map

@@ -526,3 +526,12 @@ copies with the new kernel range (`sudo tahoe.sh patch`); never just widen MaxKe
 - Cause [inferred from hybrid-route.md]: the headless check runs once, 60 s after NVAccel starts; with no head by then
   WindowServer gets no NVIDIA Metal device for the rest of the boot. A display plugged later is detected but never used.
 - Untested: plugging the display in before power-on, so the head publishes inside the 60 s window.
+
+## Machine-check panics appeared two weeks after `hwp` off (2026-12-08)
+
+- Two `Machine Check` panics (12-06, 12-07): uncorrected L2-type data-read cache errors in banks 9/11/13/14, all
+  CPUs, different addresses [measured]. None in the reports before 12-06.
+- Suspect [inferred]: CPUFRIEND-2's `hwp` off, which lets XCPM (thinking the CPU is Comet Lake) run the P-cores at
+  4.5 GHz all-core. Test MCE-1 puts the stock value back. Lesson: a CPU power change that "works" in a 3-minute
+  check needs weeks of crash-report watching; grep `/Library/Logs/DiagnosticReports/*.panic` for `Machine Check`.
+- Details: [health-2026-12-08](../research/health-2026-12-08.md).

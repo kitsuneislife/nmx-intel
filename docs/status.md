@@ -1,8 +1,9 @@
 # Status
 
-> **Summary.** Last updated 2026-11-27. Daily setup is the **WhateverXe hybrid** (XE-8): the Iris Xe drives the
-> desktop with Metal, the RTX runs nullmoth 3.0 headless and only apps listed by `ondemand.sh` open it. Staying on
-> Sequoia 15.8.1 (Tahoe trial in [tests/tahoe-1.md](tests/tahoe-1.md)). Daily is XE-15 (0.8.3), kernel->gpu max 0.2-2 ms. Next: AGPM-1 kept as daily.
+> **Summary.** Last updated 2026-12-08. Daily setup is the **WhateverXe hybrid** (XE-8): the Iris Xe drives the
+> desktop with Metal, the RTX runs nullmoth 3.0 headless and only apps listed by `ondemand.sh` open it. Sequoia
+> 15.8.1. **Now: MCE-1** (two machine-check panics 12-06/07, suspect `hwp` off) and memory pressure (colima 6 GB,
+> 13 GB disk free): [research/health-2026-12-08.md](research/health-2026-12-08.md).
 
 ## Daily setup (how the machine boots now)
 
@@ -38,6 +39,9 @@
   **FENCE-0 (11-22)**: WhateverXe #130 100 ms fence stall absent (2700 completions, max 3.3 ms); patch not built.
 
 ## Other open problems
+
+0. **Machine checks (12-06, 12-07)**: MCE-1 = daily with stock `hwp` (`sudo HWP=on bash tools/hybrid/rtd3.sh
+   keep`). Pass: a week with no `Machine Check` panic. Then rebase on WhateverXe 0.8.7 + #309/#298 fixes.
 
 1. RTX never powers off at runtime; 3.x RTD3 (`nvrtd3`) nullmoth's ACPI call refused (RTD3-1/2), RTD3-4 works, ~5.5 W saved; armed for one boot only.
 2. Panic 2026-11-12 19:39, WindowServer spinlock timeout, driver unknown. Watch for a repeat.

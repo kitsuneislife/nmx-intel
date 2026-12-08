@@ -18,6 +18,8 @@
 # GPU is still missing after _ON_. Same arm/check; nothing else changed.
 #   sudo bash tools/hybrid/rtd3.sh restore        nullmoth's original NVRM back (~/NVRM.kext.original), then reboot
 # Rollback from keep: sudo HWP=off bash tools/cpu/cpufriend.sh keep
+# MCE-1 (2026-12-08): HWP=on keeps the stock hwp value in the vectors (CPUFriend still loaded, as before CPUFRIEND-2),
+# to test whether the machine-check panics come from running with XCPM's HWP off. Default stays off.
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 RES='\_SB.PC00'
@@ -71,8 +73,8 @@ EOF
 arm|keep)
     bash "$HERE/../nvrm/rtd3-patch.sh" || die "could not build the patched NVRM; nothing installed"
     bash "$HERE/../nvrm/install.sh" || die "NVRM install failed (sudo bash $0 restore puts the original back)"
-    HWP=off RTD3_AML=1 WEX_ADD="nvrtd3=1 nvrtd3res=$RES" bash "$HERE/../cpu/cpufriend.sh" "$1" || die "cpufriend.sh $1 failed"
-    echo "RTD3-4 ($1: patched NVRM, SSDT-NXRTD3, nvrtd3res=$RES) installed. Reboot now."
+    HWP=${HWP:-off} RTD3_AML=1 WEX_ADD="nvrtd3=1 nvrtd3res=$RES" bash "$HERE/../cpu/cpufriend.sh" "$1" || die "cpufriend.sh $1 failed"
+    echo "RTD3-4 ($1, hwp ${HWP:-off}: patched NVRM, SSDT-NXRTD3, nvrtd3res=$RES) installed. Reboot now."
     ;;
 check)
     TAG=${2:?usage: $0 check TAG}
